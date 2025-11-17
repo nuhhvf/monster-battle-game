@@ -1,0 +1,34 @@
+<script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+<script type="module" src="game.js"></script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+
+const firebaseConfig = { /* your free config from Firebase */ };
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 800, height: 600,
+  physics: { default: "arcade" },
+  scene: { preload, create, update }
+});
+
+let player, cursors, monsters = [];
+function preload() {
+  this.load.image("player","assets/player.png");
+  this.load.image("monster","assets/monster1.png");
+}
+function create() {
+  player = this.physics.add.sprite(400,300,"player");
+  cursors = this.input.keyboard.createCursorKeys();
+  // Example monster
+  const m = this.physics.add.sprite(200,200,"monster");
+  monsters.push(m);
+}
+function update() {
+  if(cursors.left.isDown)  player.x -= 3;
+  if(cursors.right.isDown) player.x += 3;
+  if(cursors.up.isDown)    player.y -= 3;
+  if(cursors.down.isDown)  player.y += 3;
+}
